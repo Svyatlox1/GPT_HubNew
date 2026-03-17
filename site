@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Получение ключа</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0a0a0a;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #00ff00;
+            box-shadow: 0 0 20px rgba(0,255,0,0.3);
+        }
+        h1 {
+            color: #00ff00;
+        }
+        .key {
+            font-size: 24px;
+            background: #000;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #00ff00;
+            font-family: monospace;
+        }
+        .note {
+            color: #ccc;
+            font-size: 14px;
+        }
+        .copy-btn {
+            background-color: #00ff00;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .copy-btn:hover {
+            background-color: #00cc00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Ваш ключ для GPT HUB</h1>
+        <div class="key" id="keyDisplay">Ожидание ключа...</div>
+        <button class="copy-btn" onclick="copyKey()">Скопировать</button>
+        <p class="note">Введите этот ключ в загрузчике Roblox.</p>
+    </div>
+
+    <script>
+        // Функция получения параметра из URL
+        function getParameter(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        // Получаем ключ из параметра 'key'
+        const key = getParameter('key') || 'Ошибка: ключ не найден';
+        document.getElementById('keyDisplay').innerText = key;
+
+        function copyKey() {
+            navigator.clipboard.writeText(key).then(() => {
+                alert('Ключ скопирован!');
+            });
+        }
+    </script>
+</body>
+</html>
